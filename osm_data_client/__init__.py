@@ -27,15 +27,25 @@ from osm_data_client.models import (
 )
 from osm_data_client.processing import RawDataResult
 from osm_data_client.client import get_osm_data, RawDataClient, RawDataAPI
+from osm_data_client.postpass import (
+    DEFAULT_POSTPASS_URL,
+    PostPassAPI,
+    build_postpass_query,
+    get_postpass_data,
+)
 
 __version__ = "0.1.0"
 
 __all__ = [
     # Core functions
     "get_osm_data",
+    "get_postpass_data",
+    "build_postpass_query",
     # Client classes
     "RawDataClient",
     "RawDataAPI",
+    "PostPassAPI",
+    "DEFAULT_POSTPASS_URL",
     "AutoExtractOption",
     # Model classes
     "GeometryInput",

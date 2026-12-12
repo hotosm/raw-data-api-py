@@ -377,6 +377,36 @@ class RawDataClient:
         # Skip download and return directly
         return RawDataResult(metadata=metadata, data=result.get("result", {}))
 
+    async def get_postpass_data(
+        self,
+        geometry: dict[str, Any] | str,
+        filters: dict[str, Any] | str | None = None,
+        output_options: RawDataOutputOptions = RawDataOutputOptions.default(),
+        **kwargs,
+    ) -> RawDataResult | dict[str, Any]:
+        """
+        Get OSM GeoJSON data via PostPass using raw-data-api filter syntax.
+
+        Args:
+            geometry: GeoJSON geometry object or string
+            filters: Optional raw-data-api filter dictionary or JSON string
+            output_options: Options for controlling output behavior
+            **kwargs: Additional parameters (e.g. fileName, geometryType, centroid,
+                use_st_within, postpass_url)
+
+        Returns:
+            RawDataResult when download_file is True, or GeoJSON dict when False.
+        """
+        from .postpass import get_postpass_data as _get_postpass_data
+
+        return await _get_postpass_data(
+            geometry=geometry,
+            filters=filters,
+            output_options=output_options,
+            config=self.config,
+            **kwargs,
+        )
+
 
 async def get_osm_data(
     geometry: dict[str, Any] | str,

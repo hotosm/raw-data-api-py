@@ -175,6 +175,27 @@ result = await get_osm_data(
 )
 ```
 
+### Using PostPass (Experimental)
+
+You can extract GeoJSON directly from [PostPass](https://github.com/woodpeck/postpass) using the same Raw Data API filter syntax:
+
+```python
+from osm_data_client import get_postpass_data
+
+result = await get_postpass_data(
+    geometry,
+    filters={
+        "tags": {
+            "all_geometry": {
+                "building": []
+            }
+        }
+    },
+    fileName="nyc_buildings_postpass",
+)
+print(f"GeoJSON saved to: {result.path}")
+```
+
 ## Error Handling
 
 The client uses specific exception types for different errors:

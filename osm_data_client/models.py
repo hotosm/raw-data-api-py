@@ -324,6 +324,7 @@ class RawDataClientConfig:
     access_token: Optional[str] = None
     memory_threshold_mb: int = 50
     base_api_url: str = "https://api-prod.raw-data.hotosm.org/v1"
+    postpass_api_url: str = "https://postpass.geofabrik.de/api/0.2/interpreter"
     output_directory: Path = Path.cwd()
 
     @property
